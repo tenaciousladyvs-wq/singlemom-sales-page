@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-Day Single Mom Paycheck to Freedom Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A017;
+    --gold-light: #F0C040;
+    --navy: #0D1B2A;
+    --cream: #FAF7F2;
+    --red: #C0392B;
+    --green: #27AE60;
+    --mid-gray: #4A4A4A;
+    --light-gray: #F4F4F4;
+    --border: #E0D8CC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    line-height: 1.6;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--navy);
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .topbar span { color: var(--gold); font-weight: 700; }
+
+  /* ── HERO ── */
+  .hero {
+    background: #fff;
+    text-align: center;
+    padding: 60px 20px 50px;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 700;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--navy);
+    max-width: 900px;
+    margin: 0 auto 20px;
+  }
+
+  .hero h1 em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    text-transform: none;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--mid-gray);
+    max-width: 640px;
+    margin: 0 auto 10px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .hero-belief {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 28px;
+    border-radius: 2px;
+    margin-top: 24px;
+  }
+
+  /* ── VSL SECTION ── */
+  .vsl-section {
+    background: var(--navy);
+    padding: 50px 20px;
+    text-align: center;
+  }
+
+  .vsl-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .vsl-headline {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(22px, 4vw, 38px);
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    line-height: 1.15;
+  }
+
+  .vsl-box {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #1A2B3C;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    aspect-ratio: 16/9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .vsl-box:hover { border-color: var(--gold-light); }
+
+  .vsl-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(212,160,23,0.08) 0%, transparent 70%);
+  }
+
+  .play-btn {
+    width: 80px;
+    height: 80px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .vsl-box:hover .play-btn { transform: scale(1.08); background: var(--gold-light); }
+
+  .play-btn svg { width: 30px; height: 30px; fill: var(--navy); margin-left: 5px; }
+
+  .vsl-caption {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .vsl-note {
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    margin-top: 20px;
+    font-style: italic;
+  }
+
+  /* ── PAIN BRIDGE ── */
+  .pain-section {
+    background: var(--light-gray);
+    padding: 60px 20px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pain-section h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 18px;
+  }
+
+  .pain-section h2 span { color: var(--red); }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 860px;
+    margin: 36px auto 0;
+    text-align: left;
+  }
+
+  .pain-card {
+    background: #fff;
+    border-left: 4px solid var(--red);
+    padding: 18px 20px;
+    border-radius: 4px;
+    font-size: 15px;
+    color: var(--mid-gray);
+    line-height: 1.6;
+  }
+
+  .pain-card strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
+
+  .pivot {
+    margin: 40px auto 0;
+    max-width: 660px;
+    font-size: 18px;
+    color: var(--mid-gray);
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .pivot strong { color: var(--navy); font-weight: 700; }
+
+  /* ── NEW OPPORTUNITY ── */
+  .opportunity {
+    background: var(--navy);
+    color: #fff;
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  .opp-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .opp-headline {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    text-transform: uppercase;
+    line-height: 1.1;
+    max-width: 820px;
+    margin: 0 auto 24px;
+  }
+
+  .opp-headline em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    text-transform: none;
+  }
+
+  .opp-body {
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 17px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .opp-body strong { color: #fff; font-weight: 700; }
+
+  /* ── WHAT YOU GET ── */
+  .offer-section {
+    background: #fff;
+    padding: 70px 20px;
+    text-align: center;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(26px, 4vw, 42px);
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--mid-gray);
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+    max-width: 960px;
+    margin: 0 auto 50px;
+    text-align: left;
+  }
+
+  .module-card {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 22px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .module-card:hover { border-color: var(--gold); box-shadow: 0 6px 24px rgba(212,160,23,0.12); }
+
+  .module-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--navy);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    font-size: 20px;
+  }
+
+  .module-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .module-card p {
+    font-size: 14px;
+    color: var(--mid-gray);
+    line-height: 1.65;
+  }
+
+  .module-value {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── BONUSES ── */
+  .bonus-section {
+    background: linear-gradient(135deg, #0D1B2A 0%, #1A2F45 100%);
+    padding: 70px 20px;
+    text-align: center;
+  }
+
+  .bonus-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 22px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+  }
+
+  .bonus-section .section-title { color: #fff; }
+  .bonus-section .section-sub { color: rgba(255,255,255,0.6); }
+
+  .bonus-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 860px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .bonus-card {
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(212,160,23,0.3);
+    border-radius: 8px;
+    padding: 28px 24px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .bonus-card:hover { border-color: var(--gold); background: rgba(212,160,23,0.07); }
+
+  .bonus-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--gold);
+    opacity: 0.2;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .bonus-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .bonus-card p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.65; }
+  .bonus-value { font-size: 13px; color: var(--gold); font-weight: 700; margin-top: 12px; }
+
+  /* ── VALUE STACK ── */
+  .value-stack {
+    background: var(--light-gray);
+    padding: 50px 20px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .value-table {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+
+  .value-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 22px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+
+  .value-row:last-child { border-bottom: none; }
+
+  .value-row.total {
+    background: var(--navy);
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    text-transform: uppercase;
+  }
+
+  .value-row span:last-child { color: var(--green); font-weight: 700; }
+  .value-row.total span:last-child { color: var(--gold); font-size: 22px; }
+
+  .strike { text-decoration: line-through; color: #aaa; font-size: 13px; }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: #fff;
+    padding: 70px 20px;
+    text-align: center;
+    border-top: 3px solid var(--gold);
+  }
+
+  .cta-headline {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(30px, 5vw, 54px);
+    text-transform: uppercase;
+    color: var(--navy);
+    line-height: 1.08;
+    margin-bottom: 16px;
+  }
+
+  .cta-headline em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    text-transform: none;
+  }
+
+  .cta-sub {
+    font-size: 17px;
+    color: var(--mid-gray);
+    max-width: 540px;
+    margin: 0 auto 32px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .price-box {
+    display: inline-block;
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 32px 48px;
+    margin-bottom: 30px;
+  }
+
+  .price-label { color: rgba(255,255,255,0.6); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+  .price-was { color: rgba(255,255,255,0.4); font-size: 16px; text-decoration: line-through; }
+  .price-now { color: var(--gold); font-family: 'Oswald', sans-serif; font-size: 64px; font-weight: 700; line-height: 1; }
+  .price-once { color: rgba(255,255,255,0.5); font-size: 13px; margin-top: 6px; }
+
+  /* FORM */
+  .opt-form {
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .opt-form input {
+    width: 100%;
+    padding: 16px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    color: var(--navy);
+    background: var(--light-gray);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .opt-form input:focus { border-color: var(--gold); background: #fff; }
+  .opt-form input::placeholder { color: #aaa; }
+
+  .cta-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 20px 30px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .cta-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .cta-btn:active { transform: translateY(0); }
+
+  .cta-guarantee {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--mid-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .cta-guarantee span { font-size: 18px; }
+
+  /* ── BIG CTA WATERMARK ── */
+  .grab-watermark {
+    text-align: center;
+    padding: 10px 20px 0;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .grab-watermark span {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(50px, 12vw, 130px);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: rgba(13,27,42,0.06);
+    letter-spacing: -2px;
+    display: block;
+    line-height: 1;
+  }
+
+  /* ── FAQ ── */
+  .faq-section {
+    background: var(--light-gray);
+    padding: 70px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .faq-section .section-title { text-align: center; margin-bottom: 40px; }
+
+  .faq-list {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+
+  .faq-q {
+    padding: 20px 24px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    text-transform: uppercase;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .faq-q::after {
+    content: '+';
+    font-size: 22px;
+    color: var(--gold);
+    font-weight: 300;
+    flex-shrink: 0;
+    margin-left: 12px;
+  }
+
+  .faq-a {
+    padding: 0 24px 20px;
+    font-size: 15px;
+    color: var(--mid-gray);
+    line-height: 1.7;
+  }
+
+  /* ── BOTTOM CTA ── */
+  .bottom-cta {
+    background: var(--navy);
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .bottom-cta h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(26px, 4vw, 44px);
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 14px;
+    line-height: 1.1;
+  }
+
+  .bottom-cta h2 em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    text-transform: none;
+  }
+
+  .bottom-cta p {
+    color: rgba(255,255,255,0.65);
+    font-size: 16px;
+    margin-bottom: 30px;
+    font-weight: 300;
+  }
+
+  .btn-ghost {
+    display: inline-block;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 16px 36px;
+    border-radius: 4px;
+    cursor: pointer;
+    background: transparent;
+    transition: background 0.2s, color 0.2s;
+    text-decoration: none;
+  }
+  .btn-ghost:hover { background: var(--gold); color: var(--navy); }
+
+  /* ── DISCLAIMER ── */
+  .disclaimer {
+    background: #0A1520;
+    padding: 30px 20px;
+    text-align: center;
+  }
+  .disclaimer p { font-size: 11px; color: rgba(255,255,255,0.35); max-width: 700px; margin: 0 auto 6px; line-height: 1.6; }
+  .disclaimer a { color: rgba(255,255,255,0.4); text-decoration: underline; }
+
+  @media (max-width: 500px) {
+    .form-row { grid-template-columns: 1fr; }
+    .price-now { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  ⚡ Limited Time — <span>Over $700 in Value</span> for Just $147
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Attention: Single Moms Ready to Break Free From Paycheck-to-Paycheck</p>
+  <h1>
+    You Don't Have a<br>
+    Money Problem.<br>
+    You Have a <em>System</em> Problem.
+  </h1>
+  <p class="hero-sub">
+    And for the first time, there's a proven 30-day blueprint designed <em>specifically</em> for single moms — that turns your <strong>paycheck into a freedom plan</strong> starting this month.
+  </p>
+  <div class="hero-belief">New Belief · New System · New Life</div>
+</section>
+
+<!-- VSL -->
+<section class="vsl-section">
+  <p class="vsl-label">Watch This First — It Changes Everything</p>
+  <h2 class="vsl-headline">What Nobody Told You About Why You're Still Broke</h2>
+
+  <!-- VSL PLACEHOLDER -->
+  <div class="vsl-box">
+    <div class="play-btn">
+      <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+    </div>
+    <p class="vsl-caption">[ INSERT YOUR VIDEO HERE — VSL PLACEHOLDER ]</p>
+  </div>
+
+  <p class="vsl-note">Watch the full video before this page comes down.</p>
+</section>
+
+<!-- PAIN BRIDGE -->
+<section class="pain-section">
+  <h2>Does This Sound <span>Familiar?</span></h2>
+  <p style="max-width:600px;margin:0 auto;color:var(--mid-gray);font-size:16px;font-weight:300;">
+    You're working hard, doing everything "right" — and yet every month feels like you're starting over.
+  </p>
+
+  <div class="pain-grid">
+    <div class="pain-card">
+      <strong>Paycheck Disappears in Days</strong>
+      You know money came in — but you can't figure out where it went.
+    </div>
+    <div class="pain-card">
+      <strong>One Emergency Wrecks Everything</strong>
+      A flat tire. A sick kid. A missed shift. And the whole month unravels.
+    </div>
+    <div class="pain-card">
+      <strong>Credit Score Haunts You</strong>
+      You want to build, buy, borrow — but your credit history keeps saying no.
+    </div>
+    <div class="pain-card">
+      <strong>No Roadmap, Just Anxiety</strong>
+      You've searched YouTube, read blogs, tried apps — and still feel lost.
+    </div>
+    <div class="pain-card">
+      <strong>More Month Than Money</strong>
+      The bills don't stop. The income stays the same. Something has to change.
+    </div>
+    <div class="pain-card">
+      <strong>No One Built This for You</strong>
+      Every money plan was designed for two-income households — not you.
+    </div>
+  </div>
+
+  <p class="pivot">
+    Here's the truth nobody wants to say out loud: <strong>the system was never designed for single moms.</strong> Generic budgeting advice doesn't account for your reality — and that's exactly why it hasn't worked. <strong>Until now.</strong>
+  </p>
+</section>
+
+<!-- NEW OPPORTUNITY -->
+<section class="opportunity">
+  <p class="opp-eyebrow">Introducing a New Opportunity</p>
+  <h2 class="opp-headline">
+    The 30-Day Single Mom<br>
+    <em>Paycheck to Freedom Architecture</em>
+  </h2>
+  <p class="opp-body">
+    This isn't a budget template. This isn't generic financial advice.<br><br>
+    This is a <strong>complete 30-day financial architecture</strong> — a done-with-you system that gives every dollar a job, builds your safety net, recovers hidden money, rebuilds your credit, and adds new income streams. <strong>All in one place. Built for your life.</strong>
+  </p>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="offer-section">
+  <p class="section-eyebrow">Everything Inside</p>
+  <h2 class="section-title">Your 30-Day Freedom System</h2>
+  <p class="section-sub">Six powerful components — working together as one complete architecture.</p>
+
+  <div class="modules-grid">
+    <div class="module-card">
+      <div class="module-icon">💰</div>
+      <span class="module-value">Value: $97</span>
+      <h3>Budget Blueprint</h3>
+      <p>Every single dollar finally has a job. Stop wondering where your money went — this blueprint tells it exactly where to go <em>before</em> it disappears.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">🛡️</div>
+      <span class="module-value">Value: $97</span>
+      <h3>Chaos Fund System</h3>
+      <p>Your emergency safety net — built from scratch. Because life doesn't wait for the "right time," and now neither will you.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">🔍</div>
+      <span class="module-value">Value: $97</span>
+      <h3>Hidden Money Finder</h3>
+      <p>Recover $50–$150 fast — using money that's already yours. Most single moms find it within the first 48 hours.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">📈</div>
+      <span class="module-value">Value: $97</span>
+      <h3>Credit Comeback Code</h3>
+      <p>A step-by-step credit rebuild roadmap — no fluff, no gimmicks. Just a clear sequence to move your score in the right direction.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">💼</div>
+      <span class="module-value">Value: $97</span>
+      <h3>Income Boost Playbook</h3>
+      <p>Real, proven ways to earn more without sacrificing what little free time you have. Built for your schedule, not a fantasy one.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">📅</div>
+      <span class="module-value">Value: $97</span>
+      <h3>Weekly Action System</h3>
+      <p>So you never feel lost again. A week-by-week action plan that keeps you moving forward even on the hard days.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BONUSES -->
+<section class="bonus-section">
+  <div class="bonus-badge">🎁 Free Bonuses — Yours Today</div>
+  <h2 class="section-title">3 Bonuses Stacked On Top</h2>
+  <p class="section-sub" style="color:rgba(255,255,255,0.55);">Worth $210 on their own. Included at no extra charge.</p>
+
+  <div class="bonus-cards">
+    <div class="bonus-card">
+      <div class="bonus-number">01</div>
+      <h3>Single Mom Credit Comeback Code</h3>
+      <p>The exact playbook to dispute, rebuild, and strategically boost your credit score — even if it feels impossible right now.</p>
+      <p class="bonus-value">Value: $97</p>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-number">02</div>
+      <h3>Side Hustle Shortcuts</h3>
+      <p>The fastest paths to real extra income as a single mom — curated for your time, skills, and reality. No fluff, no pyramid schemes.</p>
+      <p class="bonus-value">Value: $67</p>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-number">03</div>
+      <h3>90-Day Financial Glow-Up Tracker</h3>
+      <p>See your transformation in real-time. Track your wins, progress, and momentum — because watching yourself grow is powerful fuel.</p>
+      <p class="bonus-value">Value: $47</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE STACK -->
+<section class="value-stack">
+  <p class="section-eyebrow">Here's Everything You're Getting</p>
+  <h2 class="section-title" style="margin-bottom:30px;">Total Value Breakdown</h2>
+
+  <div class="value-table">
+    <div class="value-row"><span>Budget Blueprint</span><span>$97</span></div>
+    <div class="value-row"><span>Chaos Fund System</span><span>$97</span></div>
+    <div class="value-row"><span>Hidden Money Finder</span><span>$97</span></div>
+    <div class="value-row"><span>Credit Comeback Code</span><span>$97</span></div>
+    <div class="value-row"><span>Income Boost Playbook</span><span>$97</span></div>
+    <div class="value-row"><span>Weekly Action System</span><span>$97</span></div>
+    <div class="value-row"><span>🎁 Bonus 1: Credit Comeback Code</span><span>$97</span></div>
+    <div class="value-row"><span>🎁 Bonus 2: Side Hustle Shortcuts</span><span>$67</span></div>
+    <div class="value-row"><span>🎁 Bonus 3: 90-Day Glow-Up Tracker</span><span>$47</span></div>
+    <div class="value-row total">
+      <span>Total Value</span>
+      <span>$793</span>
+    </div>
+  </div>
+
+  <p style="font-size:22px;color:var(--mid-gray);font-weight:300;">Your Investment Today: <strong style="color:var(--navy);font-family:'Oswald',sans-serif;font-size:32px;">Just $147</strong></p>
+</section>
+
+<!-- CTA -->
+<div class="grab-watermark"><span>GET ACCESS NOW</span></div>
+<section class="cta-section">
+  <h2 class="cta-headline">
+    Your Freedom Architecture<br>
+    Is <em>One Click Away</em>
+  </h2>
+  <p class="cta-sub">
+    Stop surviving paycheck to paycheck. Start building the financial life you and your kids deserve — in the next 30 days.
+  </p>
+
+  <div class="price-box">
+    <p class="price-label">Your Investment Today</p>
+    <p class="price-was">$793 Total Value</p>
+    <p class="price-now">$147</p>
+    <p class="price-once">One-time payment · Instant access</p>
+  </div>
+
+  <div class="opt-form">
+    <div class="form-row">
+      <input type="text" placeholder="First Name">
+      <input type="text" placeholder="Last Name">
+    </div>
+    <input type="email" placeholder="Email Address" style="margin-bottom:12px;">
+    <button class="cta-btn">
+      Yes! Give Me Instant Access →
+    </button>
+  </div>
+
+  <p class="cta-guarantee"><span>🔒</span> Secure checkout. Instant digital delivery. Your information is 100% protected.</p>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <h2 class="section-title">Frequently Asked Questions</h2>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">01. What exactly is the 30-Day Single Mom Paycheck to Freedom Architecture?</div>
+      <div class="faq-a">It's a complete 30-day financial system built specifically for single moms — not generic budgeting advice, but a step-by-step architecture that covers budgeting, emergency savings, credit rebuilding, hidden money recovery, and income boosting all in one place.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">02. What if I'm starting from zero — no savings, bad credit, tight budget?</div>
+      <div class="faq-a">That's exactly who this was designed for. Every component starts where you are right now — not where someone thinks you should be. The Hidden Money Finder alone helps you find $50–$150 fast, even before you've changed anything else.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">03. How is this different from free budgeting apps or YouTube videos?</div>
+      <div class="faq-a">Free tools give you pieces. This gives you the complete picture — a connected system where every part works together. No more piecing together random advice. Everything is in one place, sequenced specifically for your 30-day transformation.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">04. How quickly can I expect to see results?</div>
+      <div class="faq-a">Many single moms find hidden money within 48 hours. The full 30-day architecture is designed to create measurable momentum — reduced stress, a funded Chaos Fund, a credit strategy in motion, and a real income boost plan — all within your first month.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">05. What format does this come in and when do I get access?</div>
+      <div class="faq-a">It's a digital workbook with all six components plus your three bonuses — delivered instantly after checkout. You can start within minutes of purchase on any device.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">06. Is there a guarantee?</div>
+      <div class="faq-a">We stand behind this system completely. If you go through the material and don't feel you received value, reach out within 30 days and we'll make it right. Your transformation matters more than a sale.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-cta">
+  <h2>This Month Could Be<br><em>The Month Everything Changes.</em></h2>
+  <p>You've waited long enough. Your kids are watching. Your future is ready.<br>All that's left is the decision.</p>
+  <a href="#" class="btn-ghost">Claim Your Freedom Architecture — $147</a>
+</section>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <p>This website is not a part of Facebook or Facebook Inc. Additionally, this site is not endorsed by Facebook in any way. Facebook is a trademark of Facebook, Inc.</p>
+  <p>Results mentioned are not typical. Individual results will vary based on dedication, effort, and implementation. This product is intended for educational purposes only.</p>
+  <p style="margin-top:10px;">© 2024 VS Digital Ventures LLC · <a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a> · <a href="#">Contact</a></p>
+</div>
+
+</body>
+</html>
